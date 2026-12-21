@@ -26,7 +26,7 @@ QA_PREBUILT="opt/${PN}/${PN}"
 src_unpack() {
 	default
 	mv "${WORKDIR}"/${P}-${PKGREL}.*.manualinstall \
-	   "${WORKDIR}/${P}-${PKGREL}.manualinstall" || die
+	   "${WORKDIR}/${P}" || die
 }
 
 src_install() {
