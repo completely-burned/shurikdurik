@@ -18,7 +18,7 @@ SRC_URI="
 LICENSE=""
 SLOT="0"
 KEYWORDS="~amd64 ~x86"
-RESTRICT="mirror bindist"
+RESTRICT="mirror bindist strip"
 IUSE=""
 
 QA_PREBUILT="opt/${PN}/${PN}"
