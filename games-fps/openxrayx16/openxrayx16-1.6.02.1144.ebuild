@@ -1,24 +1,26 @@
-EAPI=7
+# Copyright 1999-2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+EAPI=8
+
 inherit cmake git-r3
 
-DESCRIPTION="Open-source xray engine"
+DESCRIPTION="Open-source X-Ray engine used in S.T.A.L.K.E.R. games"
 HOMEPAGE="https://github.com/OpenXRay"
+
 LICENSE="BSD"
-
-MY_PN="xray-16"
-MY_TAG="1144-december-2021-rc1"
-MY_P="${MY_PN}-${MY_TAG}"
-
-RESTRICT="mirror strip"
-EGIT_REPO_URI="https://github.com/OpenXRay/xray-16.git"
-EGIT_BRANCH="dev"
-EGIT_SUBMODULES=( '*' )
-EGIT_COMMIT="${MY_TAG}"
-
 SLOT="0"
 KEYWORDS="~amd64 ~x86 ~arm ~arm64"
 IUSE=""
-DEPEND="
+
+RESTRICT="mirror strip"
+
+EGIT_REPO_URI="https://github.com/OpenXRay/xray-16.git"
+EGIT_BRANCH="dev"
+EGIT_SUBMODULES=( '*' )
+EGIT_COMMIT="1144-december-2021-rc1"
+
+RDEPEND="
 		media-libs/glew
 		media-libs/freeimage
 		net-libs/liblockfile
@@ -35,11 +37,13 @@ DEPEND="
 		dev-libs/libpcre2
 		dev-libs/libpcre
 		app-arch/lzop
-		dev-vcs/git
 		media-libs/libglvnd
+"
+DEPEND="${RDEPEND}"
+BDEPEND="
+		dev-vcs/git
 		dev-build/cmake
 "
-RDEPEND=${DEPEND}
 
 S=${WORKDIR}/${PN}-${PV}
 
